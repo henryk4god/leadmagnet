@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Magnet Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #4a90e2; /* A modern blue */
+            --primary-dark: #3a7bc8;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --error-color: #e57373;
+            --success-color: #66bb6a;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 2.5em;
+        }
+
+        /* Form and Input Card */
+        .input-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .input-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Button Styling */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        /* Loading Spinner Animation */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 0 auto;
+        }
+
+        .btn.loading .spinner {
+            display: block;
+        }
+
+        .btn.loading span {
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Result Area */
+        .result-container {
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            /* Fade-in animation */
+            animation: fadeIn 1s ease-out;
+            white-space: pre-wrap; /* Important for preserving formatting from the AI */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Message Box Styling */
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+            display: none; /* Hidden by default */
+        }
+
+        .message.error {
+            background-color: #fce4e4;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .input-card, .result-card {
+                padding: 20px;
+            }
+
+            .btn {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎯 Lead Magnet Generator</h1>
+        <p>Input your customer's pain point and an optional product promise to generate a powerful lead magnet.</p>
+    </header>
+
+    <div class="input-card">
+        <form id="leadMagnetForm">
+            <div class="form-group">
+                <label for="painPoint">Avatar’s FIRST PAIN POINT (Required):</label>
+                <textarea id="painPoint" name="painPoint" placeholder="e.g., I spend hours every week managing my social media posts and still get low engagement." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="productPromise">Product Promise (Optional Bridge):</label>
+                <textarea id="productPromise" name="productPromise" placeholder="e.g., Our software automates content creation and scheduling, boosting your engagement by 50% in 30 days."></textarea>
+            </div>
+
+            <button type="submit" class="btn" id="generateBtn">
+                <span class="btn-text">Generate Lead Magnet</span>
+                <div class="spinner"></div>
+            </button>
+        </form>
+        
+        <div class="message error" id="errorMessage"></div>
+    </div>
+
+    <div class="result-container" id="resultContainer" style="display: none;">
+        <h2>✨ Generated Lead Magnet:</h2>
+        <div class="result-card" id="leadMagnetResult">
+            </div>
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById('leadMagnetForm');
+    const resultContainer = document.getElementById('resultContainer');
+    const leadMagnetResult = document.getElementById('leadMagnetResult');
+    const generateBtn = document.getElementById('generateBtn');
+    const errorMessage = document.getElementById('errorMessage');
+
+    // **IMPORTANT:** Replace this with your deployed Google Apps Script Web App URL
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbySwexh2dp7BlXfg_kycVV7sTZR9jB7kr4cdarwPIQckE40Q-KckHSlPD-3e1qB_53g7Q/exec"; 
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Basic validation
+        const painPointInput = document.getElementById('painPoint').value.trim();
+        if (!painPointInput) {
+            showError("Please enter the Avatar's FIRST PAIN POINT.");
+            return;
+        }
+
+        // 1. Setup UI for loading state
+        generateBtn.classList.add('loading');
+        leadMagnetResult.innerHTML = '';
+        resultContainer.style.display = 'none';
+        errorMessage.style.display = 'none';
+
+        try {
+            // 2. Prepare Form Data (Bypasses CORS for GAS)
+            const formData = new FormData();
+            formData.append('painPoint', painPointInput);
+            formData.append('productPromise', document.getElementById('productPromise').value.trim());
+
+            // 3. Fetch data from Google Apps Script (GAS) Web App
+            const response = await fetch(GAS_WEB_APP_URL, {
+                method: 'POST',
+                body: formData, // Send as FormData
+            });
+
+            // 4. Handle HTTP errors
+            if (!response.ok) {
+                throw new Error(`Server responded with status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // 5. Handle custom backend errors
+            if (data.error) {
+                throw new Error(data.error);
+            }
+
+            // 6. Success: Display result
+            leadMagnetResult.textContent = data.leadMagnet;
+            resultContainer.style.display = 'block';
+
+        } catch (error) {
+            console.error('Generation Error:', error);
+            showError(`Generation failed: ${error.message}. Please check the console for details.`);
+        } finally {
+            // 7. Reset UI
+            generateBtn.classList.remove('loading');
+        }
+    });
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = 'block';
+        // Add a temporary shake animation for visual feedback (optional)
+        errorMessage.style.animation = 'pulse 0.5s';
+        setTimeout(() => errorMessage.style.animation = '', 500);
+    }
+    
+    // Pulse animation for error messages
+    const styleSheet = document.styleSheets[0];
+    styleSheet.insertRule(`
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
+    `, styleSheet.cssRules.length);
+
+</script>
+
+</body>
+</html>
